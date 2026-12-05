@@ -28,7 +28,9 @@
   config:
     includeHarnessIdentity: false
     personaPrefix: ""
-    personaSuffix: Your working directory is {{cwd}}.
+    # dsh 0.2.1-alpha.1 起不再注册 {{cwd}}。写死它会在装配阶段直接抛
+    # unknown prompt variable；工作目录由宿主的 working-directory 服务注入。
+    personaSuffix: ""
 
 - id: dsh-purge
   inject: [systemPrompt, tools]

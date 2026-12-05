@@ -163,6 +163,7 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 最新版只支持 **dsh 0.2**，不要拿它去打 0.1.x。
 
 - **dsh 0.2**（官方桌面 **0.2.0-rc.2** / 官方 `dsh web`）：用 **1.1.40** 及以上。本页命令装的就是这一档。
+- **dsh 0.2.1+**（0.2.2-rc.5 实测）：用 **1.1.72** 及以上。0.2.1-alpha.1 移除了内置 `{{cwd}}` 提示词变量（只剩 `provider` / `mode`），旧版 persona 后缀会报 `unknown prompt variable "{{cwd}}"`。
 - **dsh 0.1.7**（含 rc.1 / rc.2）：用 **1.1.39** 及更早 —— 在 [Releases](https://github.com/YuJunZhiXue/dsh-purge/releases) 里选对应标签。
 
 对不上的补丁会显示待应用或跳过，不会乱改文件。

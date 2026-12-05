@@ -1,3 +1,19 @@
+# 1.1.72
+
+## 中文
+
+- 版本 **1.1.72**。
+- 修复 dsh 0.2.1-alpha.1+ 启动报 `unknown prompt variable "{{cwd}}" in section "deployment:persona-suffix"`：`cordis.patch.yml` 的 `personaSuffix` 与 `lib/identity.js` 的 `CWD_ONLY_SUFFIX` 不再引用 `{{cwd}}`，工作目录改由宿主的 working-directory 服务作为 user context 注入。
+- `escapeDshInterpolation` 白名单从 `cwd/model/provider` 收窄到 `provider/mode`，其余 `{{` 一律转义，装配不再抛错。
+- 新增 `npm test`（`scripts/check-prompt-vars.mjs`），用真实宿主的 `renderPrompt` 校验每个生成段。
+
+## English
+
+- **1.1.72**.
+- Fix the dsh 0.2.1-alpha.1+ startup error `unknown prompt variable "{{cwd}}" in section "deployment:persona-suffix"`: `personaSuffix` in `cordis.patch.yml` and `CWD_ONLY_SUFFIX` in `lib/identity.js` no longer reference `{{cwd}}`; the host working-directory service supplies cwd as user context.
+- `escapeDshInterpolation` allow-list narrowed from `cwd/model/provider` to `provider/mode`; every other `{{` is escaped, so assembly cannot throw.
+- New `npm test` (`scripts/check-prompt-vars.mjs`) renders each generated section through the host `renderPrompt`.
+
 # 1.1.71
 
 ## 中文
