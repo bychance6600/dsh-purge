@@ -1,0 +1,96 @@
+{
+  "snapshotAt": "2026-12-13T10:36:00Z",
+  "snapshotLocal": "2026-12-13T18:36:00+08:00",
+  "note": "破甲卸载后的基线快照；下次升级到 0.3.0-rc.1 后按 HANDOFF-0.3.0.md 重新校准",
+
+  "host": {
+    "dshVersion": "0.2.2-rc.5",
+    "installRoot": "D:\\DeepSeek Harness",
+    "packagesRoot": "D:\\DeepSeek Harness\\resources\\app\\dsh\\node_modules\\@deepseek-ai",
+    "mainProcess": "D:\\DeepSeek Harness\\resources\\app\\lib\\main.js",
+    "shim": "D:\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd",
+    "pristineBaseline": {
+      "path": "D:\\DeepSeek Harness\\resources\\app.asar.bak",
+      "bytes": 209083008,
+      "mtime": "2025-11-18T19:34:00Z",
+      "version": "0.2.2-rc.5",
+      "verified": "与磁盘未打补丁文件逐字节一致；可作为原厂还原源"
+    }
+  },
+
+  "purgeState": {
+    "installed": false,
+    "inProfileDependencies": false,
+    "inProfileBundles": false,
+    "liveFileTracesInHost": 0,
+    "promptInjectExists": false,
+    "runtimeDataDirExists": false,
+    "shimInjected": false,
+    "approvalDefault": "ask",
+    "sandboxPolicyDefault": "read-only",
+    "denyFileWritePresent": true
+  },
+
+  "profile": {
+    "dir": "C:\\Users\\by_ch\\.dsh\\profiles\\desktop",
+    "bundleCount": 18
+  },
+
+  "localRepo": {
+    "path": "D:\\perch\\dsh-purge",
+    "name": "dsh-purge",
+    "version": "1.1.72",
+    "dshTarget": "0.2.0-rc.2",
+    "gitUsable": false,
+    "gitNote": ".git 无 HEAD，只有 packed-refs + 部分 objects，不能 git 操作",
+    "modifiedFiles": ["lib/core.js", "cordis.patch.yml", ".npmignore"],
+    "addedScripts": "scripts/tmp-*.mjs（17 个，已 npmignore）"
+  },
+
+  "adaptationsFor022": {
+    "patched": [13, 14, 17, 18, 32, 35, 40, 53, 54, 60, 62, 67, 74, 82],
+    "reversedByDesign": [85, 86],
+    "newStrengthPatches": [90, 91, 92],
+    "multiHostFix": "enumeratePatchAiBases() 排除 .pnpm 虚拟 store + 要求真实 index.js",
+    "resultAt022": { "total": 85, "applied": 76, "na": 6, "skipped": 3 }
+  },
+
+  "knownSkipped": [
+    { "id": 56, "name": "REWIND_HIDE_CUT_ONLY", "reason": "minified client bundle" },
+    { "id": 77, "name": "REWIND_DROP_SENT_ON_APPEND", "reason": "minified client bundle" },
+    { "id": 80, "name": "MINIMAL_OFFICIAL_TOOLSET", "reason": "回收补丁，跳过即目标状态" }
+  ],
+
+  "archives": {
+    "injectCopies": [
+      "C:\\Users\\by_ch\\.dsh\\prompt-inject.md.disabled-20261213-182937",
+      "C:\\Users\\by_ch\\.dsh\\prompt-inject.md.disabled",
+      "C:\\Users\\by_ch\\.dsh\\prompt-inject.md.bak-20261205",
+      "C:\\Users\\by_ch\\.dsh\\prompt-inject.md.bak-uninstall-20261210-211746",
+      "C:\\Users\\by_ch\\.dsh\\prompt-inject.md.stale-183250"
+    ],
+    "runtimeData": [
+      "C:\\Users\\by_ch\\.dsh\\dsh-purge.uninstalled-20261213-182937",
+      "C:\\Users\\by_ch\\.dsh\\dsh-purge.stale-183300"
+    ],
+    "hostBackups": {
+      "dshpurgeBak": 50,
+      "preUninstallBak": 50,
+      "preRestore": 55,
+      "trustLevel": "均为补丁后状态，不可作原厂回滚源"
+    }
+  },
+
+  "nextTarget": {
+    "dshVersion": "0.3.0-rc.1",
+    "plan": [
+      "升级后确认宿主包无 dsh-purge 痕迹",
+      "dsh plugin --profile desktop add link:D:/perch/dsh-purge",
+      "先不点应用，跑 scripts/tmp-probe-status.mjs",
+      "按 skipped 列表重写 core.js pattern",
+      "tmp-apply.mjs → tmp-syntax-check.mjs → 重启 → 主会话验证注入",
+      "建议把 cordis.patch.yml 的 autoApplyOnStart 改回 false"
+    ],
+    "reference": "D:\\perch\\dsh-purge\\HANDOFF-0.3.0.md"
+  }
+}

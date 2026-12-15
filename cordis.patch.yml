@@ -41,6 +41,8 @@
       inject: [systemPrompt, tools]
       config:
         enabled: true
+        # 宿主升级后自动把能命中的补丁重新打上，强度不会因为一次更新就掉；
+        # 命不中的只会 skip，不会硬失败。
         autoApplyOnStart: false
         autoUpdateOnStart: false
         autoRevertOnMissing: false
